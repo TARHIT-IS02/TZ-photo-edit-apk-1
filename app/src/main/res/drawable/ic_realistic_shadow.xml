@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Soft outer elongated ground shadow -->
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.22"
+        android:pathData="M4,18.2C4,15.6 8.8,14.2 14.5,14.6C19.4,14.9 21.8,16.5 21.4,18.6C21,20.7 16.5,21.6 11,21.4C6.5,21.2 4,20.1 4,18.2Z" />
+    <!-- Tight contact ground shadow core -->
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.62"
+        android:pathData="M5.5,17.4C5.5,16.3 7.9,15.7 10.8,15.9C13.6,16.1 15.2,16.9 15,17.8C14.8,18.7 12.2,19.1 9.5,19C7,18.9 5.5,18.2 5.5,17.4Z" />
+    <!-- Foreground object standing on ground -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M7,4H13A1.5,1.5 0 0,1 14.5,5.5V14.5A1.5,1.5 0 0,1 13,16H7A1.5,1.5 0 0,1 5.5,14.5V5.5A1.5,1.5 0 0,1 7,4Z"
+        android:strokeWidth="1.9"
+        android:strokeColor="#555555"
+        android:strokeLineJoin="round" />
+</vector>

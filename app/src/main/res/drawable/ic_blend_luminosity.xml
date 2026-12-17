@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Luminosity: stepped tonal luminance bars inside frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.5,5.5H19.5A1.5,1.5 0,0 1,21 7V17A1.5,1.5 0,0 1,19.5 18.5H4.5A1.5,1.5 0,0 1,3 17V7A1.5,1.5 0,0 1,4.5 5.5Z"
+        android:strokeWidth="1.7"
+        android:strokeColor="#555555" />
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.22"
+        android:pathData="M3.8,6.3H9.2V17.7H3.8Z" />
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.52"
+        android:pathData="M9.2,6.3H14.6V17.7H9.2Z" />
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.88"
+        android:pathData="M14.6,6.3H20.2V17.7H14.6Z" />
+</vector>

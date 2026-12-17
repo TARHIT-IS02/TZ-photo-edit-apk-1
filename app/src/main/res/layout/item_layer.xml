@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp"
+    android:background="@color/white"
+    android:clipChildren="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="6dp">
+
+    <FrameLayout
+        android:id="@+id/groupTreeRail"
+        android:layout_width="14dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="2dp"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/groupTreeLineTop"
+            android:layout_width="2dp"
+            android:layout_height="28dp"
+            android:layout_gravity="top|center_horizontal"
+            android:background="#3B82F6" />
+
+        <View
+            android:id="@+id/groupTreeLineBot"
+            android:layout_width="2dp"
+            android:layout_height="28dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:background="#3B82F6" />
+
+        <View
+            android:id="@+id/groupTreeBranch"
+            android:layout_width="8dp"
+            android:layout_height="2dp"
+            android:layout_gravity="center_vertical|end"
+            android:background="#3B82F6" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/dragHandle"
+        android:layout_width="22dp"
+        android:layout_height="42dp"
+        android:contentDescription="Drag to reorder"
+        android:paddingHorizontal="2dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_drag_handle" />
+
+    <ImageView
+        android:id="@+id/ivFolderChevron"
+        android:layout_width="22dp"
+        android:layout_height="36dp"
+        android:contentDescription="Expand or collapse folder"
+        android:padding="3dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_chevron_down"
+        android:visibility="gone" />
+
+    <CheckBox
+        android:id="@+id/layerCheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/layerPreview"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginEnd="6dp"
+        android:background="#64748B"
+        android:importantForAccessibility="no"
+        android:padding="2dp"
+        android:scaleType="fitCenter" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="0dp"
+        android:paddingEnd="2dp">
+
+        <TextView
+            android:id="@+id/layerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Layer"
+            android:textColor="#0F172A"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/layerSubText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#64748B"
+            android:textSize="10sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/ivLayerLink"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginEnd="2dp"
+        android:contentDescription="Linked layer"
+        android:padding="1dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_link"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/btnLayerHide"
+        android:layout_width="26dp"
+        android:layout_height="30dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Toggle visibility"
+        android:padding="4dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_eye" />
+
+    <ImageButton
+        android:id="@+id/btnLayerLock"
+        android:layout_width="26dp"
+        android:layout_height="30dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Toggle lock"
+        android:padding="4dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_lock" />
+
+    <ImageButton
+        android:id="@+id/btnLayerMenu"
+        android:layout_width="26dp"
+        android:layout_height="30dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Folder and layer actions"
+        android:padding="4dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_more" />
+
+    <ImageButton
+        android:id="@+id/btnLayerDelete"
+        android:layout_width="26dp"
+        android:layout_height="30dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Delete layer or folder"
+        android:padding="4dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_delete" />
+</LinearLayout>

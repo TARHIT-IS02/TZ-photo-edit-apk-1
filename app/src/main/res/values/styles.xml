@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.PixelLabCustom" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/pixellab_header_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/pixellab_teal</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+
+    <style name="TzFloatingDialog" parent="Theme.Material3.Light.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="colorPrimary">@color/pixellab_header_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/pixellab_teal</item>
+    </style>
+
+    <style name="TzDialogWindowAnim">
+        <item name="android:windowEnterAnimation">@anim/tz_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/tz_dialog_exit</item>
+    </style>
+
+    <style name="TzPopupWindowAnim">
+        <item name="android:windowEnterAnimation">@anim/tz_popup_enter</item>
+        <item name="android:windowExitAnimation">@anim/tz_popup_exit</item>
+    </style>
+
+    <style name="TzPopupAboveWindowAnim">
+        <item name="android:windowEnterAnimation">@anim/tz_popup_above_enter</item>
+        <item name="android:windowExitAnimation">@anim/tz_popup_above_exit</item>
+    </style>
+</resources>

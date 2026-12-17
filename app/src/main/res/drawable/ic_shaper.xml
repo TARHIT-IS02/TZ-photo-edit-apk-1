@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Smart-snap rounded square frame -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4.5,6.5C4.5,5.12 5.62,4 7,4H13.5C14.88,4 16,5.12 16,6.5V13C16,14.38 14.88,15.5 13.5,15.5H7C5.62,15.5 4.5,14.38 4.5,13V6.5Z" />
+    <!-- Overlapping precision circle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.22"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.8"
+        android:pathData="M15.25,15.25m-4.75,0a4.75,4.75 0,1 1,9.5 0a4.75,4.75 0,1 1,-9.5 0" />
+    <!-- Smart recognition sparkle / anchor node -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M19.25,3.25L19.9,5.1L21.75,5.75L19.9,6.4L19.25,8.25L18.6,6.4L16.75,5.75L18.6,5.1Z" />
+</vector>

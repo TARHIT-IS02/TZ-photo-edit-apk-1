@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Color Burn: flame / deep tone droplet -->
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.28"
+        android:pathData="M12,3.2C12,3.2 6,9.4 6,14.2A6,6 0,0 0,18 14.2C18,9.4 12,3.2 12,3.2Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,3.2C12,3.2 6,9.4 6,14.2A6,6 0,0 0,18 14.2C18,9.4 12,3.2 12,3.2Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#555555"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#555555"
+        android:pathData="M12,10.8C12,10.8 9.2,13.6 9.2,15.5A2.8,2.8 0,0 0,14.8 15.5C14.8,13.6 12,10.8 12,10.8Z" />
+</vector>

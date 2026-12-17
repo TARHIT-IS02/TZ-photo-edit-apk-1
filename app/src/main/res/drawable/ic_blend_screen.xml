@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Screen: overlapping circles with bright hollow intersection -->
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.32"
+        android:pathData="M9.4,12m-5.4,0a5.4,5.4 0,1 1,10.8 0a5.4,5.4 0,1 1,-10.8 0" />
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.32"
+        android:pathData="M14.6,12m-5.4,0a5.4,5.4 0,1 1,10.8 0a5.4,5.4 0,1 1,-10.8 0" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M9.4,12m-5.4,0a5.4,5.4 0,1 1,10.8 0a5.4,5.4 0,1 1,-10.8 0"
+        android:strokeWidth="1.7"
+        android:strokeColor="#555555" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M14.6,12m-5.4,0a5.4,5.4 0,1 1,10.8 0a5.4,5.4 0,1 1,-10.8 0"
+        android:strokeWidth="1.7"
+        android:strokeColor="#555555" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,9.5V14.5M9.8,12H14.2"
+        android:strokeWidth="1.5"
+        android:strokeColor="#555555"
+        android:strokeLineCap="round" />
+</vector>

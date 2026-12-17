@@ -1,0 +1,1394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pixellab_workspace_bg">
+
+    <!-- System Status Bar Inset Spacer (solid black like PixelLab) -->
+    <View
+        android:id="@+id/statusBarSpacer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Enterprise Single-Row Blue Global App Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:background="@color/pixellab_header_blue"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/statusBarSpacer">
+
+        <ImageView
+            android:id="@+id/ivHeaderLogo"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_header_icon"
+            android:clipToOutline="true"
+            android:contentDescription="@string/app_name"
+            android:outlineProvider="background"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher" />
+
+        <TextView
+            android:id="@+id/tvHeaderTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:text="TZ Photo Edit"
+            android:textColor="@color/white"
+            android:textSize="19.5sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnHeaderAdd"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Import or Open"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hdr_add"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/btnSave"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Save"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hdr_save"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/btnMore"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menu"
+            android:padding="9dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hdr_hamburger"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <!-- Multi-Document Tab Bar (visible when 2+ tabs are open) -->
+    <HorizontalScrollView
+        android:id="@+id/documentTabsBar"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:background="@color/pixellab_panel_bg"
+        android:clipToPadding="false"
+        android:paddingHorizontal="8dp"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <LinearLayout
+            android:id="@+id/documentTabsContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- Main Working Area -->
+    <FrameLayout
+        android:id="@+id/workingArea"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layoutDirection="ltr"
+        app:layout_constraintBottom_toTopOf="@id/bottomDockContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/documentTabsBar">
+
+        <com.tzerone.tzphotoedit.view.CanvasStageView
+            android:id="@+id/canvasStage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.tzerone.tzphotoedit.view.GridOverlayView
+            android:id="@+id/gridOverlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- Floating Left-Aligned Cutout Side Controls (Action HUD on far left + optional Param/Refine Menu + Close Path) -->
+        <LinearLayout
+            android:id="@+id/floatingCutoutLeftWrapper"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="12dp"
+            android:layout_marginVertical="12dp"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Floating Cutout Icon HUD (#selHud) - Left-Aligned Vertical Capsule -->
+            <ScrollView
+                android:id="@+id/floatingCutoutHud"
+                android:layout_width="48dp"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/floatingCutoutHudCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="4dp"
+                    android:paddingVertical="6dp">
+
+                    <ImageButton
+                        android:id="@+id/btnHudInvert"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Invert selection"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_invert" />
+
+                    <ImageButton
+                        android:id="@+id/btnHudEraseIn"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Delete inside"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_delete" />
+
+                    <ImageButton
+                        android:id="@+id/btnHudKeepIn"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Keep inside"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_keep_inside" />
+
+                    <ImageButton
+                        android:id="@+id/btnHudCopyLayer"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Copy to new layer"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_copy" />
+
+                    <ImageButton
+                        android:id="@+id/btnHudCutLayer"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Cut to new layer"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_cut_scissors" />
+
+                    <View
+                        android:id="@+id/hudClearDivider"
+                        android:layout_width="26dp"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="6dp" />
+
+                    <ImageButton
+                        android:id="@+id/btnHudClear"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Cancel selection"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_close" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Optional Vertical Cutout Parameter/Refine Menu (only shown for Brush/Tol/Refine) -->
+            <ScrollView
+                android:id="@+id/floatingCutoutMenu"
+                android:layout_width="88dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/floatingCutoutMenuCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="6dp" />
+            </ScrollView>
+
+            <TextView
+                android:id="@+id/btnHudClosePoly"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="Close Path"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Mixed PixelLab + HTML Floating Grid Bar (bottom of workingArea when Grid is ON) -->
+        <HorizontalScrollView
+            android:id="@+id/floatingGridBar"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="62dp"
+            android:elevation="8dp"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/floatingGridBarCard"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <ImageButton
+                    android:id="@+id/btnGridMagnet"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:layout_marginHorizontal="2dp"
+                    android:contentDescription="Magnet Snap"
+                    android:padding="5dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_magnet" />
+
+                <ImageButton
+                    android:id="@+id/btnGridEditToggle"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:layout_marginHorizontal="2dp"
+                    android:contentDescription="Grid Edit Mode"
+                    android:padding="5dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_grid" />
+
+                <View
+                    android:id="@+id/gridEditDivider"
+                    android:layout_width="1dp"
+                    android:layout_height="20dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#CBD5E1"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/gridEditControlsGroup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/btnGridAddH"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="+H"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnGridSubH"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="-H"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnGridClearH"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="×H"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="18dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="#4094A3B8" />
+
+                    <TextView
+                        android:id="@+id/btnGridAddV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="+V"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnGridSubV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="-V"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnGridClearV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="×V"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="18dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="#4094A3B8" />
+
+                    <TextView
+                        android:id="@+id/btnGridPos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="Pos"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <ImageButton
+                        android:id="@+id/btnGridDelGuide"
+                        android:layout_width="34dp"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:contentDescription="Delete Guide"
+                        android:padding="6dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_delete" />
+
+                    <TextView
+                        android:id="@+id/btnGridCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="Count"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <ImageButton
+                        android:id="@+id/btnGridSettings"
+                        android:layout_width="34dp"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:contentDescription="Grid Settings"
+                        android:padding="5dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_settings" />
+                </LinearLayout>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Exit Fullscreen Button -->
+        <Button
+            android:id="@+id/btnExitFullscreen"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="12dp"
+            android:text="Exit Fullscreen"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <!-- Floating Top-Left HUD: [ ZoomOut | 100% | ZoomIn ] -->
+        <LinearLayout
+            android:id="@+id/zoomControlPill"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="top|left"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="12dp"
+            android:elevation="5dp"
+            android:gravity="center_vertical"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/btnZoomOut"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Zoom Out"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hdr_zoom_out"
+                app:tint="#1E293B" />
+
+            <TextView
+                android:id="@+id/zoomIndicatorPill"
+                android:layout_width="56dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingHorizontal="6dp"
+                android:singleLine="true"
+                android:text="100%"
+                android:textColor="#0F172A"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnZoomIn"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Zoom In"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hdr_zoom_in"
+                app:tint="#1E293B" />
+        </LinearLayout>
+
+        <!-- Floating Top-Right HUD: Layers Toggle -->
+        <ImageButton
+            android:id="@+id/btnLayers"
+            android:layout_width="44dp"
+            android:layout_height="42dp"
+            android:layout_gravity="top|right"
+            android:layout_marginTop="12dp"
+            android:layout_marginRight="12dp"
+            android:contentDescription="Layers"
+            android:elevation="5dp"
+            android:layoutDirection="ltr"
+            android:padding="9dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hdr_layers"
+            app:tint="#1E293B" />
+
+        <!-- Floating Bottom-Left HUD: [ Undo | Redo ] -->
+        <LinearLayout
+            android:id="@+id/historyHudPill"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/btnUndo"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Undo"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hdr_undo"
+                app:tint="#1E293B" />
+
+            <View
+                android:id="@+id/historyHudDivider"
+                android:layout_width="1dp"
+                android:layout_height="22dp"
+                android:layout_marginHorizontal="4dp"
+                android:background="#CBD5E1" />
+
+            <ImageButton
+                android:id="@+id/btnRedo"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Redo"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hdr_redo"
+                app:tint="#1E293B" />
+        </LinearLayout>
+
+        <!-- Floating Bottom-Right HUD: [ Grid | Hand ] -->
+        <LinearLayout
+            android:id="@+id/canvasToolsHudPill"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/btnGrid"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Grid"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hdr_grid"
+                app:tint="#1E293B" />
+
+            <View
+                android:id="@+id/canvasToolsHudDivider"
+                android:layout_width="1dp"
+                android:layout_height="22dp"
+                android:layout_marginHorizontal="4dp"
+                android:background="#CBD5E1" />
+
+            <ImageButton
+                android:id="@+id/btnHandTool"
+                android:layout_width="38dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Hand Tool"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_hdr_hand"
+                app:tint="#1E293B" />
+        </LinearLayout>
+
+        <!-- Floating Slide-over Layers Drawer -->
+        <LinearLayout
+            android:id="@+id/layersDrawer"
+            android:layout_width="@dimen/layers_layout_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:layout_marginTop="64dp"
+            android:layout_marginBottom="64dp"
+            android:background="@color/pixellab_panel_bg"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:elevation="10dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/layersHeaderBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:elevation="0dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp">
+
+                    <TextView
+                        android:id="@+id/layersTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Layers"
+                        android:textColor="#0F172A"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btnLayersNewFolder"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="New Folder"
+                        android:padding="6dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_folder" />
+
+                    <Button
+                        android:id="@+id/btnLayersSelectAll"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="6dp"
+                        android:text="All"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btnLayersMultiSelect"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingHorizontal="6dp"
+                        android:text="Select"
+                        android:textSize="12sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnCloseLayers"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Close Layers"
+                        android:src="@drawable/ic_close" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/layersHeaderDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/pixellab_divider" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/layersRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipChildren="true"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp" />
+
+            <LinearLayout
+                android:id="@+id/layersBatchBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:elevation="0dp"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/pixellab_divider" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="4dp">
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchHide"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:id="@+id/ivBatchHide"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_eye"
+                                app:tint="#334155" />
+                            <TextView
+                                android:id="@+id/tvBatchHide"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Hide"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchLock"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:id="@+id/ivBatchLock"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_lock"
+                                app:tint="#334155" />
+                            <TextView
+                                android:id="@+id/tvBatchLock"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Lock"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchCopy"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_copy"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Copy"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchGroup"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:id="@+id/ivBatchGroup"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_group"
+                                app:tint="#1577E6" />
+                            <TextView
+                                android:id="@+id/tvBatchGroup"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Group"
+                                android:textColor="#1577E6"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchFolderMove"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_folder"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Folder"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchUnfold"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:id="@+id/ivBatchUnfold"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_unfold"
+                                app:tint="#334155" />
+                            <TextView
+                                android:id="@+id/tvBatchUnfold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Unfold"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchLink"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:id="@+id/ivBatchLink"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_link"
+                                app:tint="#1577E6" />
+                            <TextView
+                                android:id="@+id/tvBatchLink"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Link"
+                                android:textColor="#1577E6"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchMerge"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_merge_layers"
+                                app:tint="#1577E6" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Merge"
+                                android:textColor="#1577E6"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchDelete"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_delete"
+                                app:tint="@color/pixellab_danger" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Delete"
+                                android:textColor="@color/pixellab_danger"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchFront"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_to_front"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Front"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchBack"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_to_back"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Back"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchUp"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chevron_up"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Up"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchDown"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chevron_down"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Down"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnBatchAlign"
+                            android:layout_width="54dp"
+                            android:layout_height="match_parent"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:orientation="vertical">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_align_center_h"
+                                app:tint="#334155" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Align"
+                                android:textColor="#334155"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Clipping Dock Container matching exact PixelLab bottom bar height & slide-down reveal -->
+    <FrameLayout
+        android:id="@+id/bottomDockContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:clipChildren="true"
+        android:clipToPadding="true"
+        app:layout_constraintBottom_toTopOf="@id/navBarSpacer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Expandable Bottom Tool Sheet (sits behind bottomControls at exact same height) -->
+        <LinearLayout
+            android:id="@+id/optionExpandPanel"
+            android:layout_width="match_parent"
+            android:layout_height="146dp"
+            android:background="@color/pixellab_panel_bg"
+            android:clickable="true"
+            android:elevation="2dp"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <View
+            android:id="@+id/optionExpandDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/pixellab_divider" />
+
+        <LinearLayout
+            android:id="@+id/optionExpandBody"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+        <!-- Bottom Strip + 5 Main Tabs (slides downward cleanly over optionExpandPanel inside bottomDockContainer) -->
+        <LinearLayout
+            android:id="@+id/bottomControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/pixellab_panel_bg"
+            android:elevation="6dp"
+            android:orientation="vertical">
+
+        <View
+            android:id="@+id/bottomControlsDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/pixellab_divider" />
+
+        <HorizontalScrollView
+            android:id="@+id/optionsStripScroll"
+            android:layout_width="match_parent"
+            android:layout_height="92dp"
+            android:background="@color/pixellab_panel_bg"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/optionsStrip"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp" />
+        </HorizontalScrollView>
+
+        <View
+            android:id="@+id/tabsTopDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/pixellab_tab_border" />
+
+        <HorizontalScrollView
+            android:id="@+id/tabsBarScroll"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@color/pixellab_workspace_bg"
+            android:fillViewport="false"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/tabsBar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@color/pixellab_workspace_bg"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/tabThemes"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/ivTabThemes"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_themes" />
+                    <TextView
+                        android:id="@+id/tvTabThemes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/tab_themes"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabText"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/ivTabText"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_text" />
+                    <TextView
+                        android:id="@+id/tvTabText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/tab_text"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabImage"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/ivTabImage"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_image" />
+                    <TextView
+                        android:id="@+id/tvTabImage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/tab_image"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabShapes"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/ivTabShapes"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_shapes" />
+                    <TextView
+                        android:id="@+id/tvTabShapes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/tab_shapes"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabBg"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:id="@+id/ivTabBg"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_bg_board" />
+                    <TextView
+                        android:id="@+id/tvTabBg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/tab_bg"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabEffects"
+                    android:layout_width="72dp"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+                    <ImageView
+                        android:id="@+id/ivTabEffects"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_effects" />
+                    <TextView
+                        android:id="@+id/tvTabEffects"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="@string/tab_effects"
+                        android:textSize="9.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </HorizontalScrollView>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Floating Styles Popup (Browse / Save) anchored above Styles button -->
+    <LinearLayout
+        android:id="@+id/stylesPopup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_styles_popup"
+        android:elevation="12dp"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomDockContainer"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/btnPopupBrowse"
+            android:layout_width="64dp"
+            android:layout_height="52dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_folder"
+                app:tint="#555555" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="browse"
+                android:textColor="#444444"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginVertical="6dp"
+            android:background="#D0D0D0" />
+
+        <LinearLayout
+            android:id="@+id/btnPopupSave"
+            android:layout_width="64dp"
+            android:layout_height="52dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_save"
+                app:tint="#555555" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="save"
+                android:textColor="#444444"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- System Navigation Bar Inset Spacer (solid black like PixelLab, elevated to clip sliding bottom bar cleanly) -->
+    <View
+        android:id="@+id/navBarSpacer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/black"
+        android:elevation="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

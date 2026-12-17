@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Add (Linear Dodge): rounded square with crisp additive plus -->
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.16"
+        android:pathData="M5,4H19A1,1 0,0 1,20 5V19A1,1 0,0 1,19 20H5A1,1 0,0 1,4 19V5A1,1 0,0 1,5 4Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M6,4H18A2,2 0,0 1,20 6V18A2,2 0,0 1,18 20H6A2,2 0,0 1,4 18V6A2,2 0,0 1,6 4Z"
+        android:strokeWidth="1.75"
+        android:strokeColor="#555555" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,7.5V16.5M7.5,12H16.5"
+        android:strokeWidth="2.0"
+        android:strokeColor="#555555"
+        android:strokeLineCap="round" />
+</vector>
