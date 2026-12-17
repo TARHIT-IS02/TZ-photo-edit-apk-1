@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Primary overlapping circle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#334155"
+        android:strokeWidth="1.85"
+        android:pathData="M9,3.5A5.5,5.5 0 1,1 9,14.5A5.5,5.5 0 1,1 9,3.5Z" />
+    <!-- Overlapping rounded square -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#334155"
+        android:strokeWidth="1.85"
+        android:strokeLineJoin="round"
+        android:pathData="M10.5,8.5H18.5A2,2 0 0,1 20.5,10.5V18.5A2,2 0 0,1 18.5,20.5H10.5A2,2 0 0,1 8.5,18.5V10.5A2,2 0 0,1 10.5,8.5Z" />
+    <!-- Highlighted built intersection -->
+    <path
+        android:fillColor="#334155"
+        android:fillAlpha="0.32"
+        android:pathData="M9,8.5H14.5V9A5.5,5.5 0 0,1 9,14.5H8.5V10.5A2,2 0 0,1 10.5,8.5Z" />
+    <!-- Crisp Shape Builder cursor arrow -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M14.2,13.6L21.4,16.5L18.1,17.8L16.8,21.2L14.2,13.6Z" />
+</vector>

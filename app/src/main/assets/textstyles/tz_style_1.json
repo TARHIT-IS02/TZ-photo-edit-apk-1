@@ -1,0 +1,109 @@
+{
+  "app": "pixellab",
+  "type": "text-styles",
+  "version": 1,
+  "styles": [
+    {
+      "id": "sty_1796198806665",
+      "font": "Sans",
+      "fontKey": "\/storage\/emulated\/0\/TZ Photo Edit\/My Fonts\/Clash_Regular.otf.ttf",
+      "bold": 0,
+      "italic": 0,
+      "underline": 0,
+      "strike": 0,
+      "ls": 0,
+      "fill": {
+        "kind": "gradient",
+        "g": {
+          "type": "linear",
+          "angle": 180,
+          "sx": 0.5,
+          "sy": 0,
+          "ex": 0.5,
+          "ey": 1,
+          "stops": [
+            {
+              "pos": 0,
+              "color": "#ffffff"
+            },
+            {
+              "pos": 100,
+              "color": "#d1dce3"
+            }
+          ]
+        }
+      },
+      "ol": {
+        "w": 0.07000000029802322,
+        "widthPx": 7,
+        "color": "#000000"
+      },
+      "plab": {
+        "colEn": true,
+        "ishEn": false,
+        "ishCol": -16777216,
+        "ishBlur": 4.101265907287598,
+        "ishDx": 0,
+        "ishDy": 0,
+        "ishGlow": false,
+        "ishOp": 100,
+        "ishIsGrad": false,
+        "ishSpread": 0,
+        "emEn": false,
+        "emAng": 90,
+        "emInt": 60,
+        "emAmb": 50,
+        "emHard": 40,
+        "emBev": 30,
+        "emSim": true,
+        "tdEn": true,
+        "tdView": "PERSPECTIVE",
+        "tdDepth": 5,
+        "tdDark": 30,
+        "tdAng": 110,
+        "tdAuto": false,
+        "tdCol": -16777216,
+        "tdSim": false,
+        "tdLAng": 45,
+        "tdLInt": 60,
+        "tdSh": {
+          "en": false,
+          "op": 70,
+          "exp": 25,
+          "bl": 16,
+          "hard": 65,
+          "dx": 0,
+          "dy": 14,
+          "isGrad": false,
+          "col": -1275068416,
+          "grad": {
+            "type": "LINEAR_V",
+            "angle": 180,
+            "stops": [
+              {
+                "o": 0,
+                "c": -770762966
+              },
+              {
+                "o": 1,
+                "c": 672077610
+              }
+            ]
+          },
+          "preset": "ATTACHED",
+          "str": 100,
+          "cAuto": true,
+          "fScale": 100,
+          "fRot": 0,
+          "shAng": 236
+        },
+        "rfEn": false,
+        "rfOff": 0,
+        "rfOp": 40,
+        "rfStr": 100,
+        "rfGrad": 75,
+        "rfRev": false
+      }
+    }
+  ]
+}

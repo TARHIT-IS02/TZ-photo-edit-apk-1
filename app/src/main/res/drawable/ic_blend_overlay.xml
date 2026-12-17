@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Overlay: diagonal split contrast diamond over square -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.5,6.5H15.5V17.5H4.5Z"
+        android:strokeWidth="1.65"
+        android:strokeColor="#555555"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.55"
+        android:pathData="M8.5,6.5H15.5V17.5H8.5Z" />
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.2"
+        android:pathData="M8.5,6.5H19.5V17.5H8.5Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8.5,6.5H19.5V17.5H8.5Z"
+        android:strokeWidth="1.65"
+        android:strokeColor="#555555"
+        android:strokeLineJoin="round" />
+</vector>

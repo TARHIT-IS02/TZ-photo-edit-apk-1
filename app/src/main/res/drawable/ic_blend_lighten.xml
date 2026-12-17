@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Lighten: circle with bright upper half and subtle lower tint -->
+    <path
+        android:fillColor="#555555"
+        android:fillAlpha="0.22"
+        android:pathData="M4,12A8,8 0,0 1,20 12Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,12m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0"
+        android:strokeWidth="1.8"
+        android:strokeColor="#555555" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,6.5V9.5M9.5,8L10.8,9.3M14.5,8L13.2,9.3M4.2,12H19.8"
+        android:strokeWidth="1.5"
+        android:strokeColor="#555555"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-48"
+        android:translateY="-21">
+        <!-- Box (open at the top-right) -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M84.65,34.4H63.5A6.15,6.15 0 0,0 57.35,40.55V77.45A6.15,6.15 0 0,0 63.5,83.6H100.5A6.15,6.15 0 0,0 106.65,77.45V56.35"
+            android:strokeColor="#FF525A65"
+            android:strokeLineCap="round"
+            android:strokeWidth="4.7" />
+        <!-- Plus -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M102.05,31V47.1M94,39.05H110.1"
+            android:strokeColor="#FF525A65"
+            android:strokeLineCap="round"
+            android:strokeWidth="5.9" />
+        <!-- Emoji eyes -->
+        <path
+            android:fillColor="#FF525A65"
+            android:pathData="M72.5,46.9A3.6,3.6 0 1,1 72.5,54.1A3.6,3.6 0 1,1 72.5,46.9Z" />
+        <path
+            android:fillColor="#FF525A65"
+            android:pathData="M91.5,46.9A3.6,3.6 0 1,1 91.5,54.1A3.6,3.6 0 1,1 91.5,46.9Z" />
+        <!-- Emoji smile -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M72.5,65Q82,72.5 91.5,65"
+            android:strokeColor="#FF525A65"
+            android:strokeLineCap="round"
+            android:strokeWidth="4.7" />
+    </group>
+</vector>

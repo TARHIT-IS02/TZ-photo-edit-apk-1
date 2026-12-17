@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="image_format">
+        <item>JPG (no transparency)</item>
+        <item>PNG</item>
+        <item>SVG (Vector)</item>
+        <item>PSD (Photoshop)</item>
+    </string-array>
+
+    <string-array name="quality_presets">
+        <item>Original</item>
+        <item>Default (1280)</item>
+        <item>Custom</item>
+        <item>Low (720p)</item>
+        <item>Medium (1280)</item>
+        <item>High - 2K (2048)</item>
+        <item>Very High - 4K (3840)</item>
+        <item>Ultra - 8K (7680)</item>
+        <item>Advanced</item>
+    </string-array>
+</resources>
