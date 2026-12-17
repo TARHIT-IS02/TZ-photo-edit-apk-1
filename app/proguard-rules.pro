@@ -1,6 +1,0 @@
--keep class com.tzerone.tzphotoedit.model.** { *; }
--keep class com.tzerone.tzphotoedit.filters.** { *; }
--keep class com.tzerone.tzphotoedit.engine.U2NetpEngine { *; }
--keep class com.tzerone.tzphotoedit.engine.render.Native3DGlRenderer { *; }
--keep class jp.co.cyberagent.android.gpuimage.** { *; }
--keep class com.google.android.filament.** { *; }
